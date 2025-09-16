@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+  <meta name="theme-color" content="#0f766e"/>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <title>Habits — 30‑Day Reset</title>
+  <style>
+    /* Minimal mobile-first styling */
+    :root{
+      --bg:#0b132b;
+      --card:#1c2541;
+      --muted:#3a506b;
+      --acc:#5bc0be;
+      --txt:#ffffff;
+      --ok:#22c55e;
+      --warn:#f59e0b;
+      --bad:#ef4444;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif}
+    header{position:sticky;top:0;background:var(--bg);padding:12px 16px;display:flex;gap:8px;align-items:center;border-bottom:1px solid #223}
+    header h1{font-size:18px;margin:0;flex:1}
+    header nav a{color:var(--acc);text-decoration:none;padding:6px 10px;border-radius:8px}
+    header nav a.active{background:var(--card)}
+    main{padding:12px;max-width:780px;margin:0 auto}
+    .card{background:var(--card);border:1px solid #2a3555;border-radius:14px;padding:12px;margin:12px 0}
+    .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    .row > * {flex:1}
+    label{font-size:14px}
+    input[type="text"],input[type="number"],select,textarea{
+      width:100%;padding:10px;border-radius:10px;border:1px solid #2a3555;background:#121a33;color:#fff
+    }
+    button{background:var(--acc);color:#001313;border:none;padding:10px 14px;border-radius:10px;font-weight:600}
+    button.ghost{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+    small, .muted{color:#9fb3c8}
+    .pill{display:inline-block;padding:4px 10px;border-radius:999px;background:#172036;border:1px solid #2a3555}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+    @media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
+    .progress{height:10px;border-radius:8px;background:#0f1a35;overflow:hidden;border:1px solid #2a3555}
+    .progress > span{display:block;height:100%;background:var(--acc);width:0%}
+    .footer{padding:16px;text-align:center;color:#9fb3c8}
+    .danger{color:var(--bad)}
+    .success{color:var(--ok)}
+  </style>
+</head>
+<body>
+<header>
+  <h1>30‑Day Reset</h1>
+  <nav>
+    <a href="#today" id="link-today" class="active">Today</a>
+    <a href="#progress" id="link-progress">Progress</a>
+    <a href="#settings" id="link-settings">Settings</a>
+  </nav>
+</header>
+
+<main id="app">
+  <section id="today" class="view"></section>
+  <section id="progress" class="view" style="display:none"></section>
+  <section id="settings" class="view" style="display:none"></section>
+</main>
+
+<div class="footer">
+  <button id="donateBtn">Support / Donate</button>
+  <div class="muted" style="margin-top:6px">Donation is optional; all features are usable during testing.</div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
